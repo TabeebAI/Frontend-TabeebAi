@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["packages/*"],
+      "@ui/*": ["packages/ui/src/*"],
+      "@api/*": ["packages/api-client/src/*"],
+      "@types/*": ["packages/types/src/*"]
+    },
+    "types": ["vite/client", "node"]
+  }
+}

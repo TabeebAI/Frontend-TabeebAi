@@ -1,19 +1,27 @@
 {
-  "name": "Tabeeb",
+  "name": "tabeeb",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
+    "dev:admin": "turbo run dev --filter=dashboard-admin",
+    "dev:landing": "turbo run dev --filter=landing-web",
+
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types"
   },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "devDependencies": {
     "prettier": "^3.6.2",
     "turbo": "^2.6.3",
     "typescript": "5.9.2"
   },
-  "packageManager": "pnpm@9.0.0",
+  "packageManager": "npm@10.9.3",
   "engines": {
     "node": ">=18"
   }
