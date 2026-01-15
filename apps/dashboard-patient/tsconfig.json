@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM"],
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@app/*": ["src/app/*"],
+      "@assets/*": ["src/assets/*"],
+      "@layouts/*": ["src/layouts/*"],
+      "@pages/*": ["src/pages/*"],
+      "@components/*": ["src/components/*"],
+      "@stores/*": ["src/stores/*"],
+      "@services/*": ["src/services/*"],
+      "@shared/*": ["src/shared/*"],
+      "@state/*": ["src/state/*"],
+      "@widget/*": ["src/widget/*"],
+      "@repo/api-client": ["../../packages/api-client/src/index.ts"],
+      "@repo/ui/theme": ["../../packages/ui/src/theme/index.ts"],
+      "@repo/ui": ["../../packages/ui/src/index.ts"],
+      "@repo/ui/*": ["../../packages/ui/src/*"],
+      "@repo/auth": ["../../packages/auth/src/index.ts"],
+      "@repo/auth/*": ["../../packages/auth/src/*"],
+      "@repo/ui/widget": ["../../packages/ui/src/widget/index.ts"],
+      "@repo/ui/widget/*": ["../../packages/ui/src/widget/*"]
+    }
+  },
+  "include": ["src"]
+}

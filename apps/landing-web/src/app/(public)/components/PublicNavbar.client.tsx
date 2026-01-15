@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import {
   AppBar,
   Toolbar,
@@ -11,7 +11,8 @@ import {
   styled,
 } from "@mui/material";
 import { Link as ScrollLink } from "react-scroll";
-import { AuthDialog, type AuthMode } from "@/shared/ui/modal/auth";
+
+const PATIENT_APP_BASE_URL = "http://localhost:5173";
 
 const GradientText = styled("span")(({ theme }) => ({
   background: `linear-gradient(45deg, ${theme.palette.secondary.main} 30%, ${theme.palette.primary.dark} 90%)`,
@@ -30,18 +31,6 @@ const sections = [
 ];
 
 const Navbar: React.FC = () => {
-  const [authOpen, setAuthOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<AuthMode>("login");
-
-  const handleOpenAuth = (mode: AuthMode) => {
-    setAuthMode(mode);
-    setAuthOpen(true);
-  };
-
-  const handleCloseAuth = () => {
-    setAuthOpen(false);
-  };
-
   return (
     <AppBar
       elevation={0}
@@ -71,7 +60,7 @@ const Navbar: React.FC = () => {
             <ScrollLink
               key={label}
               to={to}
-              smooth={true}
+              smooth
               duration={600}
               offset={-80}
               spy
@@ -114,8 +103,9 @@ const Navbar: React.FC = () => {
 
         <Box display="flex" gap={2}>
           <Button
+            component="a"
+            href={`${PATIENT_APP_BASE_URL}/auth/login`}
             variant="outlined"
-            onClick={() => handleOpenAuth("login")}
             sx={{
               borderRadius: "999px",
               borderColor: "secondary.main",
@@ -131,9 +121,11 @@ const Navbar: React.FC = () => {
           >
             Login
           </Button>
+
           <Button
+            component="a"
+            href={`${PATIENT_APP_BASE_URL}/auth/register`}
             variant="contained"
-            onClick={() => handleOpenAuth("register")}
             sx={{
               borderRadius: "999px",
               color: "primary.main",
@@ -153,16 +145,6 @@ const Navbar: React.FC = () => {
           </Button>
         </Box>
       </Toolbar>
-      {/* Modals */}
-      <AuthDialog
-        open={authOpen}
-        mode={authMode}
-        onClose={handleCloseAuth}
-        onModeChange={setAuthMode}
-        // onLoginSubmit={loginHandler}
-        // onRegisterSubmit={registerHandler}
-        // isSubmitting={isLoading}
-      />
     </AppBar>
   );
 };

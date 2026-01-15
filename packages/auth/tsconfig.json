@@ -1,0 +1,13 @@
+{
+  "extends": "../typescript-config/react-library.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@repo/ui": ["../ui/src/index.ts"],
+      "@repo/ui/*": ["../ui/src/*"],
+      "@repo/api-client": ["../api-client/src/index.ts"],
+      "@repo/api-client/*": ["../api-client/src/*"]
+    }
+  },
+  "include": ["src"]
+}

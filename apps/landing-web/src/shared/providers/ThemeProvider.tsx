@@ -1,20 +1,16 @@
 "use client";
 
-import { ThemeProvider as MuiThemeProvider, CssBaseline } from "@mui/material";
 import type { ReactNode } from "react";
-import { customTheme } from "@/shared/styles/theme";
+import { AppThemeProvider, useThemeMode } from "@repo/ui/theme";
 
 type Props = {
   children: ReactNode;
 };
 
 export function ThemeProvider({ children }: Props) {
-  return (
-    <MuiThemeProvider theme={customTheme}>
-      <CssBaseline />
-      {children}
-    </MuiThemeProvider>
-  );
+  return <AppThemeProvider>{children}</AppThemeProvider>;
 }
+
+export { useThemeMode };
 
 export default ThemeProvider;

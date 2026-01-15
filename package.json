@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev:admin": "turbo run dev --filter=dashboard-admin",
+    "dev:doctor": "turbo run dev --filter=dashboard-doctor",
+    "dev:patient": "turbo run dev --filter=dashboard-patient",
+    "dev:Labtech": "turbo run dev --filter=dashboard-Labtech",
     "dev:landing": "turbo run dev --filter=landing-web",
-
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
@@ -17,12 +18,18 @@
     "packages/*"
   ],
   "devDependencies": {
+    "@unocss/preset-mini": "^66.5.10",
     "prettier": "^3.6.2",
     "turbo": "^2.6.3",
-    "typescript": "5.9.2"
+    "typescript": "5.9.2",
+    "unocss": "^66.5.10"
   },
   "packageManager": "npm@10.9.3",
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "lucide-react": "^0.559.0",
+    "react-hot-toast": "^2.6.0"
   }
 }

@@ -7,6 +7,8 @@ import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import heroImage from "@/assets/images/doctor-robot.png";
 
+const PATIENT_APP_BASE_URL = "http://localhost:5173";
+
 /**
  * Animation variants (typed)
  */
@@ -48,7 +50,7 @@ const HEADER_OFFSET = 80;
 
 const Hero: React.FC = () => {
   const handleScrollToLearnMore = useCallback(() => {
-    const targetId = "learn-more-target";
+    const targetId = "how-it-works";
     const el = document.getElementById(targetId);
     if (!el) return;
 
@@ -72,7 +74,7 @@ const Hero: React.FC = () => {
         display: "flex",
         alignItems: "center",
         px: { xs: 2, md: 6 },
-        py: { xs: 8, md: 8, lg: 8, xl: 12 },
+        pt: { xs: 8, md: 8, lg: 8, xl: 12 },
       }}
     >
       <motion.div
@@ -89,7 +91,12 @@ const Hero: React.FC = () => {
                 variant="h1"
                 sx={{
                   fontWeight: 900,
-                  fontSize: { xs: "2rem", md: "2.5rem", lg: "2.5rem", xl: "3rem" },
+                  fontSize: {
+                    xs: "2rem",
+                    md: "2.5rem",
+                    lg: "2.5rem",
+                    xl: "3rem",
+                  },
                   lineHeight: 1.2,
                   mb: 3,
                   color: "primary.dark",
@@ -125,7 +132,7 @@ const Hero: React.FC = () => {
                 {/* Next.js route to /login */}
                 <Button
                   component={Link}
-                  href="/login"
+                  href={`${PATIENT_APP_BASE_URL}/auth/register`}
                   variant="contained"
                   size="large"
                   sx={{

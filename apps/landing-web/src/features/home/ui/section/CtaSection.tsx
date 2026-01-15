@@ -8,6 +8,8 @@ import Link from "next/link";
 
 import ctaGif from "@/assets/videos/cta.gif";
 
+const PATIENT_APP_BASE_URL = "http://localhost:5173";
+
 const containerVariants: Variants = {
   hidden: {},
   visible: {
@@ -71,7 +73,7 @@ const CTA: React.FC = () => {
             <Image
               src={ctaGif}
               alt="Consultation animation"
-              style={{ width: "100%", height: "auto" }}
+              style={{ width: "100%", height: "100px" }}
               priority
             />
           </Box>
@@ -103,7 +105,7 @@ const CTA: React.FC = () => {
         <Box component={motion.div} variants={textVariants}>
           <Button
             component={Link}
-            href="/login"
+            href={`${PATIENT_APP_BASE_URL}/auth/login`}
             variant="outlined"
             sx={{
               borderRadius: "999px",
