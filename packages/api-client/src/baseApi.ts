@@ -1,7 +1,7 @@
 import axios, { AxiosError, AxiosHeaders, type InternalAxiosRequestConfig } from "axios";
 
-export const TABEEB_API_BASE = "http://192.168.15.107:8000";
-export const TABEEB_WATCH_API_BASE = "http://192.168.15.107:8001";
+export const TABEEB_API_BASE = "http://192.168.15.111:8000";
+export const TABEEB_WATCH_API_BASE = "http://192.168.15.111:8001";
 
 let authToken: string | null = null;
 let csrfToken: string | null = null;

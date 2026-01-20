@@ -48,7 +48,7 @@ const AdminLoginPage: React.FC = () => {
   const { loginMutation } = useAdminAuth({
     onLoginSuccess: () => {
       const from = (location.state as { from?: Location })?.from;
-      navigate(from?.pathname || "/dashboard/profile-user", { replace: true });
+      navigate(from?.pathname || "/dashboard/doctors", { replace: true });
     },
   });
 

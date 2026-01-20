@@ -1,10 +1,7 @@
 export type LaptechSession = {
   id: number;
   Type_of_Test: string;
-  patient: {
-    first_name: string;
-    last_name: string;
-  };
+  patient_name: string;
   doctor: {
     doctor_name: string;
   };

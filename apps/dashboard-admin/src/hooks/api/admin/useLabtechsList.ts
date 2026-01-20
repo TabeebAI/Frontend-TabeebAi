@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, type UseQueryResult } from "@tanstack/react-query";
 import { useToasterContext } from "@contexts/toaster/useToasterContext";
 import {
   getLabtechs,
@@ -20,7 +20,9 @@ const getErrorMessage = (error: unknown) => {
 
 export const LABTECHS_LIST_QUERY_KEY = ["admin", "labtechs"] as const;
 
-export function useLabtechsList(params: AdminRosterParams = {}) {
+export function useLabtechsList(
+  params: AdminRosterParams = {},
+): UseQueryResult<LabtechsListResponse, unknown> {
   const { showToaster } = useToasterContext();
 
   return useQuery<LabtechsListResponse, unknown>({

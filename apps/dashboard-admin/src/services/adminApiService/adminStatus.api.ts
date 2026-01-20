@@ -6,7 +6,7 @@ export type AdminStatusResponse = {
 };
 
 export async function freezeLabtech(id: number) {
-  const res = await baseApi.post<AdminStatusResponse>(`/TabebAI/admin/freeze-labtech/${id}/`);
+  const res = await baseApi.post<AdminStatusResponse>(`/TabebAI/admin/frozen-labtechs/${id}/`);
   return res.data;
 }
 

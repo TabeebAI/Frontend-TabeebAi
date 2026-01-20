@@ -15,7 +15,6 @@ import {
 import { alpha, useTheme } from "@mui/material/styles";
 import { EditOutlined, DownloadOutlined } from "@mui/icons-material";
 import type { LaptechSession } from "../../model/laptechSessions.types";
-import { getFullName } from "../../model/laptechSessions.utils";
 
 type Props = {
   rows: LaptechSession[];
@@ -78,7 +77,6 @@ const LaptechSessionsTable: React.FC<Props> = ({ rows, onEdit, onDownload }) => 
 
           <TableBody>
             {rows.map((s) => {
-              const patientName = getFullName(s.patient?.first_name, s.patient?.last_name);
 
               return (
                 <TableRow
@@ -91,7 +89,7 @@ const LaptechSessionsTable: React.FC<Props> = ({ rows, onEdit, onDownload }) => 
                   }}
                 >
                   <TableCell sx={{ fontWeight: 800 }}>{s.id}</TableCell>
-                  <TableCell>{patientName || "-"}</TableCell>
+                  <TableCell>{s.patient_name || "-"}</TableCell>
                   <TableCell>{s.doctor?.doctor_name ?? "-"}</TableCell>
 
                   <TableCell>

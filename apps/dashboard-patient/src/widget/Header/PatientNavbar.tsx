@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   AppBar,
   Toolbar,
@@ -7,6 +7,8 @@ import {
   Badge,
   Avatar,
   Box,
+  Menu,
+  MenuItem,
   useTheme,
   useMediaQuery,
 } from "@mui/material";
@@ -35,7 +37,11 @@ const PatientNavbar: React.FC<PatientNavbarProps> = ({
   usePatientProfileQuery();
   const identity = usePatientProfileStore((s) => s.profile);
 
-  const { data: notifications } = useNotificationsQuery();
+  const { data: notifications, isLoading: notificationsLoading } =
+    useNotificationsQuery();
+  const [notificationsAnchor, setNotificationsAnchor] =
+    useState<null | HTMLElement>(null);
+  const notificationsOpen = Boolean(notificationsAnchor);
   const unreadCount =
     notifications?.filter((n) => !n.isRead).length ?? 0;
 
@@ -50,6 +56,16 @@ const PatientNavbar: React.FC<PatientNavbarProps> = ({
     identity?.first_name?.[0]?.toUpperCase() ||
     identity?.username?.[0]?.toUpperCase() ||
     "P";
+
+  const handleOpenNotifications = (
+    event: React.MouseEvent<HTMLButtonElement>,
+  ) => {
+    setNotificationsAnchor(event.currentTarget);
+  };
+
+  const handleCloseNotifications = () => {
+    setNotificationsAnchor(null);
+  };
 
   return (
     <AppBar
@@ -119,7 +135,12 @@ const PatientNavbar: React.FC<PatientNavbarProps> = ({
 
         {/* Right: notifications + avatar */}
         <Box display="flex" alignItems="center" gap={1.5}>
-          <IconButton sx={{ color: "text.secondary" }}>
+          <IconButton
+            sx={{ color: "text.secondary" }}
+            onClick={handleOpenNotifications}
+            aria-haspopup="true"
+            aria-expanded={notificationsOpen ? "true" : undefined}
+          >
             {unreadCount > 0 ? (
               <Badge badgeContent={unreadCount} color="primary">
                 <NotificationsIcon />
@@ -128,6 +149,53 @@ const PatientNavbar: React.FC<PatientNavbarProps> = ({
               <NotificationsIcon />
             )}
           </IconButton>
+          <Menu
+            anchorEl={notificationsAnchor}
+            open={notificationsOpen}
+            onClose={handleCloseNotifications}
+            PaperProps={{
+              sx: {
+                width: 320,
+                maxWidth: "90vw",
+                borderRadius: 2,
+                mt: 1,
+                textAlign: "right",
+              },
+            }}
+            MenuListProps={{ dense: true }}
+            dir="rtl"
+          >
+            {notificationsLoading ? (
+              <MenuItem disabled>
+                <Typography variant="body2" color="text.secondary">
+                  Loading notifications...
+                </Typography>
+              </MenuItem>
+            ) : notifications?.length ? (
+              notifications.map((notification) => (
+                <MenuItem
+                  key={notification.id}
+                  onClick={handleCloseNotifications}
+                  sx={{ alignItems: "flex-start", whiteSpace: "normal" }}
+                >
+                  <Box>
+                    <Typography variant="subtitle2" fontWeight={600}>
+                      {notification.title}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {notification.body}
+                    </Typography>
+                  </Box>
+                </MenuItem>
+              ))
+            ) : (
+              <MenuItem disabled>
+                <Typography variant="body2" color="text.secondary">
+                  No notifications yet.
+                </Typography>
+              </MenuItem>
+            )}
+          </Menu>
 
           <Box
             display="flex"

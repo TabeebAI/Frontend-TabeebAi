@@ -38,7 +38,7 @@ const LaptechSessionsPage: React.FC = () => {
     if (!q) return sessions;
 
     return sessions.filter((s) => {
-      const patient = getFullName(s.patient?.first_name, s.patient?.last_name).toLowerCase();
+      const patient = getFullName(s.patient_name ?? "").toLowerCase();
       const doctor = (s.doctor?.doctor_name ?? "").toLowerCase();
       const type = (s.Type_of_Test ?? "").toLowerCase();
       const analysis = (s.Analysis_Explanation ?? "").toLowerCase();

@@ -6,6 +6,6 @@ export default function PublicGuard() {
   return !isAuthenticated() ? (
     <Outlet />
   ) : (
-    <Navigate to="/dashboard/create-doctor" replace />
+    <Navigate to="/dashboard/doctors" replace />
   );
 }

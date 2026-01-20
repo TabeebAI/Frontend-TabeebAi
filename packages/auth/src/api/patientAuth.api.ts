@@ -6,7 +6,7 @@ import type {
 } from "../model/patientAuth.types";
 
 export async function patientLogin(payload: PatientLoginPayload) {
-  const res = await baseApi.post<PatientAuthResponse>("/TabebAI/Patient/login/", payload);
+  const res = await baseApi.post<PatientAuthResponse>("/TabebAI/login/Patient", payload);
   return res.data;
 }
 
